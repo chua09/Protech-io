@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Tech Solutions | I.T. & Low Current Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #00509d;
+            --accent: #f1c40f;
+            --light: #f4f7f6;
+            --dark: #333;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden; /* Prevents side-scrolling on mobile */
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 8vh;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #315b84;
+        }
+
+        /* Burger Icon */
+        .burger {
+            display: none;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile Adjustments */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                right: 0px;
+                min-height: 30vh;
+                top: 8vh;
+                background-color: #003366;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                width: 35%;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in;
+                padding-top: 30px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            }
+
+            .burger {
+                display: block;
+            }
+        }
+
+        .nav-active {
+            transform: translateX(0%) !important;
+        }
+
+        /* Burger Animation */
+        .toggle .line1 { transform: rotate(-45deg) translate(-5px, 5px); }
+        .toggle .line2 { opacity: 0; }
+        .toggle .line3 { transform: rotate(45deg) translate(-5px, -5px); }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,51,102,0.8), rgba(0,51,102,0.8)), url('https://images.unsplash.com/photo-1551703599-6b3e8379aa8b?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #e1b30e;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .services h2 {
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            display: block;
+        }
+
+        footer {
+            padding: 2rem;
+            text-align: center;
+            background: #002244;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="logo">PRO TECH SOLUTIONS</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+             <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="burger" id="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Professional I.T. Services</h1>
+        <p>Expert installations for Starlink, Piso WiFi, CCTV, and Structured Cabling across Zambales and surrounding regions.</p>
+        <a href="#contact" class="btn">Get a Free Quote</a>
+    </section>
+
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-gears"></i>
+                <h3>Starlink & Internet</h3>
+                <p>Professional mounting and network integration for high-speed satellite internet.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tower-broadcast"></i>
+                <h3>Piso WiFi Systems</h3>
+                <p>Complete vending machine setup and bandwidth management for your business.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-video"></i>
+                <h3>CCTV & Security</h3>
+                <p>Advanced IP camera surveillance and remote mobile viewing setup.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-network-wired"></i>
+                <h3>Network Solution</h3>
+                <p>Structured cabling, WiFi mesh systems, and server cabinet organization.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-server"></i>
+                <h3>Server Maintenance</h3>
+                <p>Reliable server configurations and rack organization for enterprise stability.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-screwdriver-wrench"></i>
+                <h3>Technical Support</h3>
+                <p>On-site troubleshooting and repair for all your low-current systems.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-ethernet"></i>
+                <h3>Structured Cabling</h3>
+                <p>Clean and professional cable management for homes and offices.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Training & Seminars</h3>
+                <p>Empowering local businesses with technical knowledge and system operations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us Today</h2>
+        <div class="contact-info">
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <p>+63 9XX XXX XXXX</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <p>contact@protechsolutions.com</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Olongapo City / Zambales Area</p>
+            </div>
+        </div>
+    </section>
+ <footer>
+    <p>&copy; 2026 Pro Tech Solutions</p>
+    <p>Powered by Reliable I.T. Solutions | Philippines</p>
+</footer>
+
+    <script>
+        const burger = document.getElementById('burger');
+        const nav = document.querySelector('.nav-links');
+        const navLinks = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            // Toggle Nav
+            nav.classList.toggle('nav-active');
+
+            // Burger Animation
+            burger.classList.toggle('toggle');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-active');
+                burger.classList.remove('toggle');
+            });
+        });
+    </script>
+</body>
+</html>
